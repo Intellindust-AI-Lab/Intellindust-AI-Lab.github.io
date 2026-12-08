@@ -7,12 +7,30 @@
   <title>H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
+
+  <!-- ===== STICKY TOPBAR ===== -->
+  <nav class="topbar" aria-label="Section navigation">
+    <div class="container topbar-inner">
+      <ul class="topbar-nav">
+        <li><a href="#methodology" data-nav-link="methodology">Methodology</a></li>
+        <li><a href="#results" data-nav-link="results">COCO Detection</a></li>
+        <li><a href="#more-results" data-nav-link="more-results">Benchmarks &amp; Ablations</a></li>
+        <li><a href="#related-projects" data-nav-link="related-projects">Related Projects</a></li>
+        <li><a href="#citation" data-nav-link="citation">Citation</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- ===== HERO ===== -->
   <header class="hero">
     <div class="container">
-      <h1 class="hero-title">H2-DETR</h1>
+      <div class="hero-kicker">
+        <span class="kicker-pill">Real-Time Object Detection &amp; Instance Segmentation</span>
+      </div>
+      <h1 class="hero-title" aria-label="H2-DETR">
+        <span class="title-letters" aria-hidden="true"><span class="tl" style="--i: 0">H</span><span class="tl" style="--i: 1">2</span><span class="tl" style="--i: 2">-</span><span class="tl" style="--i: 3">D</span><span class="tl" style="--i: 4">E</span><span class="tl" style="--i: 5">T</span><span class="tl" style="--i: 6">R</span><span class="title-underline"></span></span>
+      </h1>
       <p class="hero-subtitle">Hierarchical Hybrid Vision Transformer for Real-Time Object Detection</p>
 
       <p class="authors">
@@ -38,14 +56,52 @@
 
       <div class="btn-group">
         <!-- TODO(links): replace the placeholder hrefs once the paper and the code are public -->
-        <a class="btn btn-primary" href="#" data-placeholder="paper">Paper</a>
-        <a class="btn btn-outline" href="#" data-placeholder="code">Code</a>
+        <button type="button" class="btn btn-primary" data-placeholder="paper">
+          <span>Paper</span>
+          <span class="btn-badge">Soon</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-placeholder="code">
+          <span>Code &amp; Weights</span>
+          <span class="btn-badge">Soon</span>
+        </button>
+        <a class="btn btn-ghost" href="#results">Interactive Results</a>
+        <a class="btn btn-ghost" href="#citation">BibTeX</a>
       </div>
+      <p class="placeholder-toast" id="placeholderToast" role="status" aria-live="polite" hidden></p>
 
-      <figure class="teaser">
-        <img src="images/teaser.png" width="1560" height="829" alt="Comparison of H2-DETR with state-of-the-art real-time detectors on COCO val2017 and VisDrone2019 val: accuracy versus parameters and latency, comparison with RF-DETR, and small-object gains over ECDet.">
+      <ul class="stats">
+        <li class="stat">
+          <span class="stat-kicker">COCO Detection SOTA</span>
+          <span class="stat-value">61.0</span>
+          <span class="stat-unit">box AP (%)</span>
+          <span class="stat-label">H2-DETR-X with Objects365<br><strong>2.44&times;</strong> fewer params &amp; <strong>1.68&times;</strong> faster vs. RF-DETR-2X</span>
+        </li>
+        <li class="stat">
+          <span class="stat-kicker">Instance Segmentation</span>
+          <span class="stat-value">51.1</span>
+          <span class="stat-unit">mask AP (%)</span>
+          <span class="stat-label">First real-time model above 50 mask AP<br>No SAM2 pseudo-masks required</span>
+        </li>
+        <li class="stat">
+          <span class="stat-kicker">Small-Object Gain</span>
+          <span class="stat-value">+2.1&ndash;3.0</span>
+          <span class="stat-unit">&Delta;AP<sub>S</sub> points</span>
+          <span class="stat-label">Consistent small-object boost over ECDet<br>across S / M / L / X model scales</span>
+        </li>
+        <li class="stat">
+          <span class="stat-kicker">Aerial Dense Detection</span>
+          <span class="stat-value">+3.0 / +3.6</span>
+          <span class="stat-unit">&Delta;AP on VisDrone</span>
+          <span class="stat-label">H2-DETR-S (30.0) &amp; H2-DETR-M (32.3)<br>surpassing specialized FBRT-YOLO</span>
+        </li>
+      </ul>
+
+      <figure class="teaser zoomable-figure">
+        <div class="figure-frame">
+          <img src="images/teaser.png" width="1560" height="829" data-zoomable alt="Comparison of H2-DETR with state-of-the-art real-time detectors on COCO val2017 and VisDrone2019 val: accuracy versus parameters and latency, comparison with RF-DETR, and small-object gains over ECDet.">
+        </div>
         <figcaption>
-          Comparison with state-of-the-art real-time detectors on COCO val2017 and VisDrone2019 val. For COCO, all models report results obtained with Objects365 pretraining. Latency is measured on an NVIDIA T4 GPU with batch size 1 using FP16 precision and TensorRT.
+          <strong>Figure 1.</strong> Comparison with state-of-the-art real-time detectors on COCO <code>val2017</code> and VisDrone2019-DET <code>val</code>. For COCO, all models report results obtained with Objects365 pretraining. Latency is measured on an NVIDIA T4 GPU with batch size 1 using FP16 precision and TensorRT 10.6.
         </figcaption>
       </figure>
     </div>
@@ -57,42 +113,87 @@
     <section class="section" id="methodology">
       <div class="container">
         <h2 class="section-title">Methodology</h2>
+        <p class="section-lead">
+          H2-DETR pairs a native multi-scale hybrid backbone with multi-stage feature distillation from a frozen DINOv3 teacher, bridging the small-object gap of compact ViTs without sacrificing real-time TensorRT speed.
+        </p>
 
         <article class="method-block">
-          <h3 class="method-title">Hierarchical Hybrid ViT</h3>
-          <figure class="figure">
-            <img src="images/architecture.png" width="2042" height="786" alt="Overview of H2-DETR: a hierarchical hybrid ViT backbone produces feature maps at strides 8, 16 and 32, a CNN PAN-style encoder fuses them, and a decoder refines the selected object queries.">
+          <div class="method-header">
+            <span class="method-step">Architecture</span>
+            <h3 class="method-title">Hierarchical Hybrid ViT &amp; Convolutional Encoder</h3>
+          </div>
+          <figure class="figure zoomable-figure">
+            <div class="figure-frame">
+              <img src="images/architecture.png" width="2042" height="786" data-zoomable alt="Overview of H2-DETR: a hierarchical hybrid ViT backbone produces feature maps at strides 8, 16 and 32, a CNN PAN-style encoder fuses them, and a decoder refines the selected object queries.">
+            </div>
             <figcaption>
-              Overview of H2-DETR. The finest stage is convolutional, while the two deeper stages employ standard self-attention.
+              <strong>Figure 2. Overview of H2-DETR.</strong> A convolutional stem and C2f-RepVGG stage extract native stride-8 features, while two deeper stages apply global self-attention with RoPE and register tokens at strides 16 and 32.
             </figcaption>
           </figure>
-          <p>
-            Three successive 3&times;3 stride-2 convolutions form the stem, and a C2f-style module with stacked RepVGG blocks
-            produces the finest stride-8 feature map. Each deeper stage begins with a stride-2 convolution followed by standard
-            transformer blocks with global self-attention, one register token and RoPE position embeddings, giving features at
-            strides 8, 16 and 32. A pure CNN PAN-style encoder fuses the three scales, object queries are selected from the
-            encoded features, and a task-specific decoder produces the predictions. Convolutions capture fine detail at high
-            resolution, while global self-attention operates on coarser grids to capture image-wide context at a low cost.
-          </p>
+
+          <div class="stage-cards">
+            <div class="stage-card">
+              <div class="stage-meta">Stage 1 &middot; Stride 8 (<em>H</em>/8 &times; <em>W</em>/8)</div>
+              <h4>High-Resolution Convolutional Stage</h4>
+              <p>
+                Three successive 3&times;3 stride-2 convolutions form the stem, followed by a C2f-style module with stacked
+                RepVGG blocks to produce native fine-grained feature map <em>F</em><sub>1</sub> without quadratic token attention overhead.
+              </p>
+            </div>
+            <div class="stage-card">
+              <div class="stage-meta">Stages 2 &amp; 3 &middot; Strides 16 &amp; 32</div>
+              <h4>Global Self-Attention with Register Tokens</h4>
+              <p>
+                Each deeper stage downsamples via a stride-2 convolution and applies standard Transformer blocks with global
+                self-attention, 2D RoPE, and one register token to output <em>F</em><sub>2</sub> and <em>F</em><sub>3</sub>, preserving architectural homogeneity with the ViT teacher.
+              </p>
+            </div>
+            <div class="stage-card">
+              <div class="stage-meta">Feature Fusion &amp; Prediction</div>
+              <h4>Pure CNN PAN Encoder &amp; Query Decoder</h4>
+              <p>
+                A lightweight convolution-only PAN-style encoder fuses
+                <em>F</em><sub>1</sub>, <em>F</em><sub>2</sub>, and <em>F</em><sub>3</sub> via top-down and bottom-up pathways before query selection and iterative decoder refinement.
+              </p>
+            </div>
+          </div>
         </article>
 
-        <article class="method-block">
-          <h3 class="method-title">Multi-Scale Feature Distillation</h3>
-          <figure class="figure figure-narrow">
-            <img src="images/distillation.png" width="1020" height="651" alt="Backbone distillation: the frozen teacher concatenates the outputs of its last two transformer blocks, while the student's three feature maps are interpolated to the teacher's spatial resolution, concatenated and aligned by a two-layer adaptor.">
-            <figcaption>
-              Backbone distillation. The frozen teacher concatenates the outputs of its last two transformer blocks, while the
-              student's three feature maps are interpolated to the teacher's spatial resolution and concatenated.
-            </figcaption>
-          </figure>
-          <p>
-            The teacher is the frozen backbone of a detector trained with DINOv3; its last two blocks share a stride-16 grid and
-            are concatenated along the channel dimension to form a single target. The student's stride-8 and stride-32 features
-            are interpolated to the teacher grid, the stride-16 feature is kept at its native resolution, and the three are
-            concatenated and projected by a two-layer linear adaptor. A single squared &ell;<sub>2</sub> loss therefore
-            supervises the whole feature hierarchy. The interpolation and the adaptor are used for distillation only; at
-            inference the encoder receives the original feature maps.
-          </p>
+        <article class="method-block method-split">
+          <div class="method-split-media">
+            <figure class="figure zoomable-figure">
+              <div class="figure-frame">
+                <img src="images/distillation.png" width="1020" height="651" data-zoomable alt="Backbone distillation: the frozen teacher concatenates the outputs of its last two transformer blocks, while the student's three feature maps are interpolated to the teacher's spatial resolution, concatenated and aligned by a two-layer adaptor.">
+              </div>
+              <figcaption>
+                <strong>Figure 3. Multi-scale backbone distillation.</strong> All three student stages are interpolated to the stride-16 teacher grid and jointly supervised by a single squared &ell;<sub>2</sub> loss.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="method-split-content">
+            <div class="method-header">
+              <span class="method-step">Knowledge Transfer</span>
+              <h3 class="method-title">Multi-Scale Feature Distillation</h3>
+            </div>
+            <p class="method-lead">
+              Distilling a multi-scale student from a plain single-scale ViT teacher requires bridging both spatial resolution
+              differences and stage depth. We align the entire feature hierarchy jointly on the teacher's stride-16 grid:
+            </p>
+            <ol class="distill-steps">
+              <li>
+                <strong>Task-Specialized Teacher Target:</strong>
+                The teacher is the frozen backbone of a detector trained with DINOv3. Its final two blocks share a stride-16
+                spatial grid and are concatenated along the channel dimension:
+                <code>T = Concat(T<sup>(L-1)</sup>, T<sup>(L)</sup>)</code>.
+              </li>
+              <li>
+                <strong>Multi-Grid Student Alignment:</strong>
+                Student features <em>F</em><sub>1</sub> (stride 8) and <em>F</em><sub>3</sub> (stride 32) are bilinearly interpolated
+                to stride 16, concatenated with native <em>F</em><sub>2</sub>, and projected via a two-layer linear adaptor <em>A</em>:
+                <code>F&#771; = Concat(R(F<sub>1</sub>), F<sub>2</sub>, R(F<sub>3</sub>))</code>, supervised jointly by <code>&Vert;A(F&#771;) &minus; T&Vert;<sub>2</sub><sup>2</sup></code>.
+              </li>
+            </ol>
+          </div>
         </article>
       </div>
     </section>
@@ -100,137 +201,186 @@
     <!-- ===== RESULTS ===== -->
     <section class="section section-alt" id="results">
       <div class="container">
-        <h2 class="section-title">Results</h2>
-        <p class="section-lead">Benchmark tables from the paper, filterable by task, model scale and supervision.</p>
-
-        <div class="controls">
-          <div class="control">
-            <span class="control-label" id="labelTask">Task</span>
-            <div class="tabs" role="group" aria-labelledby="labelTask">
-              <button type="button" class="tab" data-table-task="detection" aria-pressed="true">Detection</button>
-              <button type="button" class="tab" data-table-task="segmentation" aria-pressed="false">Instance Segmentation</button>
-              <button type="button" class="tab" data-table-task="visdrone" aria-pressed="false">VisDrone2019-DET</button>
-            </div>
-          </div>
-
-          <div class="control">
-            <span class="control-label" id="labelScale">Model scale</span>
-            <div class="tabs" role="group" aria-labelledby="labelScale">
-              <button type="button" class="tab" data-table-scale="all" aria-pressed="true">All</button>
-              <button type="button" class="tab" data-table-scale="S" aria-pressed="false">S</button>
-              <button type="button" class="tab" data-table-scale="M" aria-pressed="false">M</button>
-              <button type="button" class="tab" data-table-scale="L" aria-pressed="false">L</button>
-              <button type="button" class="tab" data-table-scale="X" aria-pressed="false">X</button>
-            </div>
-          </div>
-
-          <div class="control" data-sup-control>
-            <span class="control-label" id="labelSup">Supervision</span>
-            <div class="tabs" role="group" aria-labelledby="labelSup">
-              <button type="button" class="tab" data-table-sup="all" aria-pressed="true">All</button>
-              <button type="button" class="tab" data-table-sup="coco" aria-pressed="false">COCO only</button>
-              <button type="button" class="tab" data-table-sup="o365" aria-pressed="false">+Objects365</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-overview">
+        <div class="section-head-row">
           <div>
-            <h3 class="table-heading" data-table-heading>Object Detection</h3>
-            <p class="table-summary" data-table-summary>Box AP on COCO val2017</p>
+            <h2 class="section-title">COCO Object Detection</h2>
+            <p class="section-lead">
+              Interactive accuracy&ndash;efficiency trade-off on COCO <code>val2017</code>. Switch between overall <strong>Box AP</strong> and <strong>Small-Object AP<sub>S</sub></strong>, filter by model scale or family legend, and click any point to lock a cross-chart comparison.
+            </p>
           </div>
-          <span class="table-count" data-table-count aria-live="polite"></span>
         </div>
-
-        <!-- Static fallback, shown when JavaScript is unavailable -->
-        <div class="table-fallback" data-table-fallback>
-          <table class="benchmark">
-            <caption>H2-DETR AP summary on COCO val2017</caption>
-            <thead>
-              <tr>
-                <th scope="col">Scale</th>
-                <th scope="col">Detection (box AP)</th>
-                <th scope="col">Instance Segmentation (mask AP)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">S</th><td>53.1 / 55.1</td><td>44.4 / 45.8</td></tr>
-              <tr><th scope="row">M</th><td>56.0 / 58.0</td><td>46.9 / 48.2</td></tr>
-              <tr><th scope="row">L</th><td>57.9 / 60.0</td><td>48.8 / 50.2</td></tr>
-              <tr><th scope="row">X</th><td>59.0 / 61.0</td><td>50.1 / 51.1</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Each cell reports COCO-only AP / Objects365 AP.</p>
-        </div>
-
-        <div class="table-wrap" data-table-shell hidden>
-          <table class="benchmark" id="benchmarkTable">
-            <caption class="sr-only" data-table-caption>Object detection benchmark results</caption>
-            <thead></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-
-        <p class="note">
-          Latency is measured on an NVIDIA T4 GPU with batch size 1 under FP16 precision using TensorRT 10.6. All models use
-          640&times;640 input. <code>--</code> denotes COCO-only training, <code>O365</code> denotes additional Objects365
-          detection pretraining without pseudo masks, and <code>O365+SAM2</code> additionally uses SAM2 pseudo-instance masks.
-          <code>&dagger;</code> marks baselines reproduced by us.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== ACCURACY-EFFICIENCY FRONTIER ===== -->
-    <section class="section" id="frontier">
-      <div class="container">
-        <h2 class="section-title">Accuracy&ndash;Efficiency Frontier</h2>
-        <p class="section-lead">Object detection on COCO val2017. Hover or focus a point to inspect its exact benchmark values.</p>
 
         <div class="controls">
           <div class="control">
-            <span class="control-label" id="labelAxis">Efficiency axis</span>
-            <div class="tabs" role="group" aria-labelledby="labelAxis">
-              <button type="button" class="tab" data-frontier-axis="params" aria-pressed="true">Parameters</button>
-              <button type="button" class="tab" data-frontier-axis="latency" aria-pressed="false">Latency</button>
-              <button type="button" class="tab" data-frontier-axis="gflops" aria-pressed="false">GFLOPs</button>
+            <span class="control-label" id="labelPretrain">Pretraining</span>
+            <div class="tabs" role="group" aria-labelledby="labelPretrain">
+              <button type="button" class="tab" data-pretrain="o365" aria-pressed="true">With Objects365</button>
+              <button type="button" class="tab" data-pretrain="coco" aria-pressed="false">COCO only</button>
+            </div>
+          </div>
+
+          <div class="control">
+            <span class="control-label" id="labelMetric">Y-Axis Metric</span>
+            <div class="tabs" role="group" aria-labelledby="labelMetric">
+              <button type="button" class="tab" data-metric="ap" aria-pressed="true">Box AP (%)</button>
+              <button type="button" class="tab" data-metric="aps" aria-pressed="false">Small-Object AP<sub>S</sub> (%)</button>
             </div>
           </div>
 
           <div class="control">
             <span class="control-label" id="labelFocus">Scale focus</span>
             <div class="tabs" role="group" aria-labelledby="labelFocus">
-              <button type="button" class="tab" data-frontier-scale="all" aria-pressed="true">All</button>
-              <button type="button" class="tab" data-frontier-scale="S" aria-pressed="false">S</button>
-              <button type="button" class="tab" data-frontier-scale="M" aria-pressed="false">M</button>
-              <button type="button" class="tab" data-frontier-scale="L" aria-pressed="false">L</button>
-              <button type="button" class="tab" data-frontier-scale="X" aria-pressed="false">X</button>
+              <button type="button" class="tab" data-focus="all" aria-pressed="true">All</button>
+              <button type="button" class="tab" data-focus="S" aria-pressed="false">S</button>
+              <button type="button" class="tab" data-focus="M" aria-pressed="false">M</button>
+              <button type="button" class="tab" data-focus="L" aria-pressed="false">L</button>
+              <button type="button" class="tab" data-focus="X" aria-pressed="false">X</button>
             </div>
           </div>
 
           <div class="control">
-            <span class="control-label" id="labelCompetitors">Competitors</span>
-            <div class="tabs" role="group" aria-labelledby="labelCompetitors">
-              <button type="button" class="tab" data-frontier-competitors="on" aria-pressed="true">Shown</button>
-              <button type="button" class="tab" data-frontier-competitors="off" aria-pressed="false">Hidden</button>
+            <span class="control-label" id="labelDisplay">Display Mode</span>
+            <div class="tabs" role="group" aria-labelledby="labelDisplay">
+              <button type="button" class="tab" data-display="charts" aria-pressed="true">Interactive Charts</button>
+              <button type="button" class="tab" data-display="both" aria-pressed="false">Charts + Table</button>
+              <button type="button" class="tab" data-display="table" aria-pressed="false">Full Table</button>
             </div>
           </div>
         </div>
 
-        <ul class="legend">
-          <li><span class="legend-mark legend-ours"></span>H2-DETR (Objects365)</li>
-          <li><span class="legend-mark legend-ours-coco"></span>H2-DETR (COCO only)</li>
-          <li><span class="legend-mark legend-competitor"></span>Competitors (Objects365)</li>
-        </ul>
+        <div class="toolbar-status">
+          <p class="view-note" data-view-note></p>
+          <span class="legend-hint">Tip: click any family in the legend below to isolate it, or click a point to pin across charts.</span>
+        </div>
 
-        <div class="chart-wrap">
-          <svg id="frontierChart" viewBox="0 0 880 470" role="img" aria-label="Scatter plot of COCO box AP against model efficiency for H2-DETR and competing real-time detectors."></svg>
-          <div class="tooltip" id="chartTooltip" role="status" hidden></div>
+        <ul class="legend legend-interactive" data-legend aria-label="Detector families"></ul>
+
+        <p class="fallback" data-charts-fallback>
+          H2-DETR-S/M/L/X reach 53.1 / 56.0 / 57.9 / 59.0 box AP on COCO val2017 when trained on COCO only, and
+          55.1 / 58.0 / 60.0 / 61.0 box AP with Objects365 pretraining.
+        </p>
+
+        <div class="charts" data-charts hidden>
+          <figure class="chart-card">
+            <div class="chart-card-head">
+              <figcaption class="chart-title"><span data-chart-title-params>Parameters vs. Box AP</span></figcaption>
+              <span class="chart-badge">Lower X &amp; Higher Y is better</span>
+            </div>
+            <div class="chart-body">
+              <svg id="chartParams" viewBox="0 0 1000 400" role="img" aria-label="Scatter plot of COCO AP against the number of parameters for H2-DETR and competing real-time detectors."></svg>
+              <div class="tooltip" data-tooltip hidden></div>
+            </div>
+          </figure>
+
+          <figure class="chart-card">
+            <div class="chart-card-head">
+              <figcaption class="chart-title"><span data-chart-title-latency>Latency vs. Box AP</span></figcaption>
+              <span class="chart-badge">T4 TensorRT FP16 (bs=1)</span>
+            </div>
+            <div class="chart-body">
+              <svg id="chartLatency" viewBox="0 0 1000 400" role="img" aria-label="Scatter plot of COCO AP against TensorRT latency for H2-DETR and competing real-time detectors."></svg>
+              <div class="tooltip" data-tooltip hidden></div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Selected model comparison bar -->
+        <div class="pinned-bar" data-pinned-bar hidden></div>
+
+        <!-- Collapsible / switchable benchmark table -->
+        <div class="table-wrap" data-detection-table-wrap hidden>
+          <div class="table-header-bar">
+            <h3 class="table-title" data-table-title>COCO val2017 Benchmark Table (With Objects365 Pretraining)</h3>
+            <span class="table-sub">Best results in each scale tier are highlighted in bold; &Delta; columns show gains over the ECDet baseline of the same scale.</span>
+          </div>
+          <div class="table-scroll">
+            <table class="bench-table" id="detectionTable">
+              <thead>
+                <tr>
+                  <th>Scale</th>
+                  <th>Model</th>
+                  <th class="num">Params (M)</th>
+                  <th class="num">GFLOPs</th>
+                  <th class="num">Latency (ms)</th>
+                  <th class="num">Box AP (%)</th>
+                  <th class="num">&Delta;AP vs. ECDet</th>
+                  <th class="num">AP<sub>S</sub> (%)</th>
+                  <th class="num">&Delta;AP<sub>S</sub> vs. ECDet</th>
+                </tr>
+              </thead>
+              <tbody data-detection-tbody></tbody>
+            </table>
+          </div>
         </div>
 
         <p class="note">
-          Following the paper, competitors are reported with Objects365 pretraining; methods without an Objects365 result in
-          the paper are not plotted. H2-DETR results without Objects365 pretraining are shown as dashed markers.
+          All models use 640&times;640 input. Latency is measured on an NVIDIA T4 GPU with batch size 1 under FP16 precision
+          using TensorRT 10.6; latency for NMS-based detectors includes NMS. The Objects365 view follows Tab. 2 of the paper,
+          while the COCO-only view shows the DETR-family detectors of Tab. S5.
         </p>
+      </div>
+    </section>
+
+    <!-- ===== MORE RESULTS & ABLATIONS ===== -->
+    <section class="section" id="more-results">
+      <div class="container">
+        <h2 class="section-title">Aerial Detection, Instance Segmentation &amp; Ablations</h2>
+        <p class="section-lead">
+          Beyond COCO box detection, H2-DETR transfers directly to dense drone imagery (VisDrone2019-DET) and real-time instance segmentation, validated by controlled ablations on the hybrid backbone and multi-stage distillation.
+        </p>
+
+        <p class="fallback" data-mini-fallback>
+          On VisDrone2019-DET val, H2-DETR-S / M reach 30.0 / 32.3 AP against 27.0 / 28.7 AP for the reproduced ECDet
+          baselines. For instance segmentation on COCO val2017, H2-DETR-X reaches 51.1 mask AP at 15.50 ms.
+        </p>
+
+        <div class="mini-grid" data-mini hidden>
+          <figure class="chart-card">
+            <div class="chart-card-head">
+              <figcaption class="chart-title">VisDrone2019-DET val <span class="chart-title-note" data-visdrone-subtitle>Box AP (%)</span></figcaption>
+              <div class="tabs tabs-compact" role="group" aria-label="VisDrone metric">
+                <button type="button" class="tab tab-sm" data-visdrone-metric="ap" aria-pressed="true">AP</button>
+                <button type="button" class="tab tab-sm" data-visdrone-metric="ap50" aria-pressed="false">AP<sub>50</sub></button>
+              </div>
+            </div>
+            <ul class="legend legend-compact" data-visdrone-legend></ul>
+            <div class="chart-body">
+              <svg id="chartVisDrone" viewBox="0 0 480 300" role="img" aria-label="Bar chart comparing ECDet and H2-DETR AP on VisDrone2019-DET val for the S and M model scales."></svg>
+            </div>
+            <p class="chart-note"><sup>&dagger;</sup>Baselines reproduced by us. H2-DETR-M (19.5M, 32.3 AP) also surpasses the aerial-specialized FBRT-YOLO (22.8M, 30.1 AP / 48.4 AP<sub>50</sub>).</p>
+          </figure>
+
+          <figure class="chart-card">
+            <div class="chart-card-head">
+              <figcaption class="chart-title">Instance Segmentation <span class="chart-title-note">Mask AP vs. Latency</span></figcaption>
+            </div>
+            <ul class="legend legend-compact" data-seg-legend></ul>
+            <div class="chart-body">
+              <svg id="chartSeg" viewBox="0 0 480 300" role="img" aria-label="Scatter plot of COCO mask AP against latency for H2-DETR and competing real-time instance segmentation models."></svg>
+              <div class="tooltip" data-tooltip hidden></div>
+            </div>
+            <p class="chart-note">
+              COCO val2017, 640&times;640 input. Competitors use Objects365 pretraining, with SAM2 pseudo masks for
+              RF-DETR-Seg and YOLO26-Seg. H2-DETR-X reaches <strong>51.1 mask AP @ 15.50 ms</strong> (1.66&times; faster than RF-DETR-Seg-2X).
+            </p>
+          </figure>
+        </div>
+
+        <!-- Controlled Ablation Studies Tabs -->
+        <div class="ablation-panel" id="ablations">
+          <div class="ablation-head">
+            <div>
+              <h3 class="ablation-title">Controlled Ablation Studies (H2-DETR-M on COCO val2017)</h3>
+              <p class="ablation-sub">Inspect how the hybrid backbone, multi-stage distillation, and stride-2 convolutional downsampling each contribute to accuracy and speed.</p>
+            </div>
+            <div class="tabs" role="group" aria-label="Ablation study tabs">
+              <button type="button" class="tab" data-ablation-tab="backbone" aria-pressed="true">1. Hybrid Backbone Variants</button>
+              <button type="button" class="tab" data-ablation-tab="distillation" aria-pressed="false">2. Multi-Stage Distillation</button>
+              <button type="button" class="tab" data-ablation-tab="downsample" aria-pressed="false">3. Downsampling Operator</button>
+            </div>
+          </div>
+          <div class="ablation-body" data-ablation-content></div>
+        </div>
       </div>
     </section>
 
@@ -293,6 +443,15 @@
       <p>H2-DETR &middot; Intellindust AI Lab</p>
     </div>
   </footer>
+
+  <!-- ===== LIGHTBOX MODAL FOR FIGURES ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times; Close (Esc)</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
