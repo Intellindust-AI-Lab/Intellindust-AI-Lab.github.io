@@ -342,6 +342,22 @@ code {
   white-space: nowrap;
 }
 
+.author a,
+.affiliations a,
+.footer a {
+  color: #1d4ed8;
+  text-decoration: none;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.author a:hover,
+.affiliations a:hover,
+.footer a:hover {
+  color: #1e3a8a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .authors sup,
 .affiliations sup,
 .author-note sup {
