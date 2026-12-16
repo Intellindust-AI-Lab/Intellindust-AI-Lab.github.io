@@ -75,6 +75,9 @@ try {
     if (!pub.venue) fail(`publication ${idx} missing venue`);
     if (!pub.image) fail(`publication ${idx} missing image`);
     if (pub.image && !fs.existsSync(strip(pub.image))) fail(`publication ${pub.title || idx} broken image -> ${pub.image}`);
+    for (const media of [pub.animation, pub.video]) {
+      if (media && !fs.existsSync(strip(media))) fail(`missing publication media: ${media}`);
+    }
     if (!Array.isArray(pub.actions)) fail(`publication ${pub.title || idx} missing actions array`);
   });
 } catch (error) {

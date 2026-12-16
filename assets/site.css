@@ -818,6 +818,12 @@ h1 {
   transition: opacity 0.2s ease, transform 0.72s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.pub-media picture {
+  display: block;
+  height: 100%;
+}
+
+.pub-media video,
 .pub-media img {
   width: 100%;
   height: 100%;
@@ -1200,6 +1206,7 @@ footer {
     display: none;
   }
 
+  .pub-item video,
   .pub-item img {
     padding: 10px;
   }

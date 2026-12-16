@@ -3,7 +3,7 @@
 
   const CONFIG = {
     organization: "Intellindust-AI-Lab",
-    contentCacheVersion: "2026-07-10-2",
+    contentCacheVersion: "2026-12-16-2",
     contentTtlMs: 10 * 60 * 1000,
     githubTtlMs: 15 * 60 * 1000
   };
@@ -553,6 +553,26 @@
     return `${link}${starLink}`;
   };
 
+  const renderPublicationMedia = (publication) => {
+    const image = escapeAttr(publication.image);
+    const alt = escapeAttr(publication.alt || publication.title);
+    if (publication.video) {
+      return `<video muted loop playsinline controls preload="none" poster="${image}" src="${escapeAttr(publication.video)}" aria-label="${alt}"></video>`;
+    }
+    const img = `<img src="${image}" alt="${alt}" loading="lazy" decoding="async">`;
+    if (!publication.animation) return img;
+    return `<picture><source media="(prefers-reduced-motion: no-preference)" srcset="${escapeAttr(publication.animation)}">${img}</picture>`;
+  };
+
+  const demoObserver = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) target.pause();
+      else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        target.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+      }
+    }
+  });
+
   const renderPublications = async (locale) => {
     const host = document.querySelector("[data-publications-list]");
     if (!host) return;
@@ -576,7 +596,7 @@
         return `
           <article class="pub-item">
             <div class="pub-media">
-              <img src="${escapeAttr(publication.image)}" alt="${escapeAttr(publication.alt || `${publication.title} thumbnail`)}" loading="lazy" decoding="async">
+              ${renderPublicationMedia(publication)}
             </div>
             <div class="pub-details">
               <p class="pub-venue">${escapeHtml(publication.venue)}</p>
@@ -586,6 +606,10 @@
           </article>
         `;
       }).join("");
+      if (demoObserver) {
+        demoObserver.disconnect();
+        host.querySelectorAll("video").forEach((video) => demoObserver.observe(video));
+      }
     } catch (_) {
       host.innerHTML = `<p class="error-state">${escapeHtml(pack.publicationsUnavailable)}</p>`;
     }

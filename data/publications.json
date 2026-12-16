@@ -1,5 +1,41 @@
 [
   {
+    "title": "H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection",
+    "venue": "arXiv 2026",
+    "image": "src/h2-detr.webp",
+    "animation": "src/h2-detr.gif",
+    "alt": "H2-DETR-X small-object detections in three scenes with magnified details",
+    "actions": [
+      { "type": "project", "href": "https://intellindust-ai-lab.github.io/projects/H2-DETR/" },
+      { "type": "paper", "href": "https://arxiv.org/abs/2612.14489" },
+      { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/H2-DETR", "repo": "Intellindust-AI-Lab/H2-DETR" }
+    ]
+  },
+  {
+    "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
+    "venue": "arXiv 2026",
+    "image": "src/loopdvr.webp",
+    "video": "src/loopdvr.mp4",
+    "alt": "LoopDVR attention maps across loops and final instance segmentation",
+    "actions": [
+      { "type": "project", "href": "https://siruuui.github.io/LoopDVR/" },
+      { "type": "paper", "href": "https://arxiv.org/abs/2611.32067" },
+      { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/LoopDVR", "repo": "Intellindust-AI-Lab/LoopDVR" }
+    ]
+  },
+  {
+    "title": "GTR: Gated Token Recurrence for Efficient Dense Prediction",
+    "venue": "arXiv 2026",
+    "image": "src/gtr.webp",
+    "video": "src/gtr.mp4",
+    "alt": "GTR monocular depth reconstructed as driving and indoor point clouds",
+    "actions": [
+      { "type": "project", "href": "https://intellindust-ai-lab.github.io/projects/GTR/" },
+      { "type": "paper", "href": "https://arxiv.org/abs/2609.26590" },
+      { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/GTR", "repo": "Intellindust-AI-Lab/GTR" }
+    ]
+  },
+  {
     "title": "EdgeCrafter: Compact ViTs for Edge Dense Prediction via Task-Specialized Distillation",
     "venue": "TMLR 2026",
     "image": "src/edgecrafter.png",
@@ -16,13 +52,13 @@
     "image": "src/skel_cf.gif",
     "alt": "SKEL Thumbnail",
     "actions": [
-      { "type": "project", "href": "https://pokerman8.github.io/SKEL-CF//" },
+      { "type": "project", "href": "https://pokerman8.github.io/SKEL-CF/" },
       { "type": "paper", "href": "https://arxiv.org/abs/2511.20157" },
       { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/SKEL-CF", "repo": "Intellindust-AI-Lab/SKEL-CF" }
     ]
   },
   {
-    "title": "[SURE+] From Misclassifications to Outliers: Joint Reliability Assessment for Classification",
+    "title": "[SURE+] From Misclassifications to Outliers: Joint Reliability Assessment in Classification",
     "venue": "arXiv 2026",
     "image": "projects/SUREPlus/CE_vs_CutMix_F1_surface.png",
     "alt": "SUREPlus Thumbnail",
