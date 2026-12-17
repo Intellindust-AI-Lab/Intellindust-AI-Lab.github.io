@@ -1,5 +1,17 @@
 [
   {
+    "title": "GTR: Gated Token Recurrence for Efficient Dense Prediction",
+    "venue": "ICLR 2027",
+    "image": "src/gtr.webp",
+    "video": "src/gtr.mp4",
+    "alt": "GTR monocular depth reconstructed as driving and indoor point clouds",
+    "actions": [
+      { "type": "project", "href": "https://intellindust-ai-lab.github.io/projects/GTR/" },
+      { "type": "paper", "href": "https://arxiv.org/abs/2609.26590" },
+      { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/GTR", "repo": "Intellindust-AI-Lab/GTR" }
+    ]
+  },
+  {
     "title": "H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection",
     "venue": "arXiv 2026",
     "image": "src/h2-detr.webp",
@@ -21,18 +33,6 @@
       { "type": "project", "href": "https://siruuui.github.io/LoopDVR/" },
       { "type": "paper", "href": "https://arxiv.org/abs/2611.32067" },
       { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/LoopDVR", "repo": "Intellindust-AI-Lab/LoopDVR" }
-    ]
-  },
-  {
-    "title": "GTR: Gated Token Recurrence for Efficient Dense Prediction",
-    "venue": "arXiv 2026",
-    "image": "src/gtr.webp",
-    "video": "src/gtr.mp4",
-    "alt": "GTR monocular depth reconstructed as driving and indoor point clouds",
-    "actions": [
-      { "type": "project", "href": "https://intellindust-ai-lab.github.io/projects/GTR/" },
-      { "type": "paper", "href": "https://arxiv.org/abs/2609.26590" },
-      { "type": "code", "href": "https://github.com/Intellindust-AI-Lab/GTR", "repo": "Intellindust-AI-Lab/GTR" }
     ]
   },
   {

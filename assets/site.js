@@ -3,7 +3,7 @@
 
   const CONFIG = {
     organization: "Intellindust-AI-Lab",
-    contentCacheVersion: "2026-12-16-2",
+    contentCacheVersion: "2026-12-17-1",
     contentTtlMs: 10 * 60 * 1000,
     githubTtlMs: 15 * 60 * 1000
   };
